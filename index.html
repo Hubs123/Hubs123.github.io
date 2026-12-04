@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Hubert Pacyna: aspiring race engineer. Trackside experience with Porsche GT4 and Cup cars, F1 strategy software and SKN Iron Warriors.">
+<title>Hubert Pacyna Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html{color-scheme:light}
+body{margin:0}
+img{max-width:100%}
+
+/* Layout: one column read like a team's timing sheet. Name and data plate up top, then case studies as rows with a mono spec column on the left. */
+:root {
+  --bg: #F4F5F7;
+  --surface: #FFFFFF;
+  --ink: #12161D;
+  --muted: #586070;
+  --rule: #D8DCE3;
+  --accent: #C9361C;
+  --font-display: "Barlow Condensed", "Arial Narrow", "Helvetica Neue", sans-serif;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0E1116; --surface: #161A21; --ink: #E7EAEF; --muted: #98A1B0; --rule: #2A303A; --accent: #FF6A4D; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0E1116; --surface: #161A21; --ink: #E7EAEF; --muted: #98A1B0; --rule: #2A303A; --accent: #FF6A4D; color-scheme: dark;
+}
+
+body { background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.6; }
+.wrap { max-width: 1040px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 56px 72px; display: grid; gap: 72px; }
+a { color: inherit; text-decoration-color: var(--accent); text-underline-offset: 3px; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+/* Hero */
+.eyebrow { font-family: var(--font-mono); font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+h1 { font-family: var(--font-display); font-weight: 700; text-transform: uppercase; font-size: clamp(56px, 11vw, 120px); line-height: .88; letter-spacing: -.01em; margin: 14px 0 0; text-wrap: balance; }
+h1 span { color: var(--accent); }
+.lede { font-size: 19px; max-width: 62ch; margin: 22px 0 0; color: var(--ink); }
+.contact { display: flex; flex-wrap: wrap; gap: 10px 24px; margin-top: 22px; font-family: var(--font-mono); font-size: 14px; }
+.contact .ph { color: var(--muted); border-bottom: 1px dashed var(--muted); }
+
+/* Data plate */
+.plate { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 2px solid var(--ink); border-bottom: 1px solid var(--rule); }
+.plate div { padding: 16px 16px 16px 0; display: grid; gap: 2px; }
+.plate div + div { padding-left: 16px; border-left: 1px solid var(--rule); }
+.plate b { font-family: var(--font-display); font-weight: 600; font-size: 38px; line-height: 1; font-variant-numeric: tabular-nums; }
+.plate small { font-family: var(--font-mono); font-size: 12px; color: var(--muted); letter-spacing: .04em; text-transform: uppercase; }
+@media (max-width: 720px) {
+  .plate { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .plate div:nth-child(3) { padding-left: 0; border-left: 0; }
+  .plate div:nth-child(n+3) { border-top: 1px solid var(--rule); }
+}
+
+/* Sections */
+section { display: grid; gap: 28px; }
+h2 { font-family: var(--font-display); font-weight: 600; text-transform: uppercase; letter-spacing: .03em; font-size: 30px; margin: 0; display: flex; align-items: baseline; gap: 14px; }
+h2::after { content: ""; flex: 1; height: 1px; background: var(--rule); transform: translateY(-6px); }
+
+.case { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 32px; padding-block: 28px; border-top: 1px solid var(--rule); }
+.case:first-of-type { border-top: 0; padding-top: 0; }
+.spec { font-family: var(--font-mono); font-size: 13px; color: var(--muted); display: grid; gap: 4px; align-content: start; }
+.spec .when { color: var(--accent); font-weight: 500; }
+.body { min-width: 0; }
+h3 { font-family: var(--font-display); font-weight: 600; font-size: 28px; line-height: 1.1; margin: 0; text-wrap: balance; }
+.role { font-weight: 500; color: var(--muted); margin: 4px 0 14px; }
+.body p { max-width: 66ch; margin: 0 0 12px; }
+.body ul { margin: 0 0 14px; padding-left: 18px; max-width: 66ch; display: grid; gap: 6px; }
+.body li::marker { color: var(--accent); }
+.learned { border-left: 2px solid var(--accent); padding-left: 14px; color: var(--muted); max-width: 64ch; }
+.learned strong { color: var(--ink); font-weight: 600; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+.tags span { font-family: var(--font-mono); font-size: 12px; padding: 3px 8px; border: 1px solid var(--rule); background: var(--surface); }
+.status { display: inline-block; font-family: var(--font-mono); font-size: 12px; text-transform: uppercase; letter-spacing: .06em; padding: 2px 8px; border: 1px solid var(--accent); color: var(--accent); margin-bottom: 10px; }
+.records { display: flex; flex-wrap: wrap; gap: 12px 36px; margin: 6px 0 16px; }
+.records div { display: grid; }
+.records b { font-family: var(--font-display); font-size: 34px; font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; }
+.records small { font-size: 13px; color: var(--muted); }
+
+@media (max-width: 720px) {
+  .case { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .spec { grid-auto-flow: row; }
+}
+
+/* Skills */
+.grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+.grid3 h4 { font-family: var(--font-mono); font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 500; margin: 0 0 10px; }
+.grid3 ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.grid3 li { border-bottom: 1px solid var(--rule); padding-bottom: 8px; }
+.grid3 li em { font-style: normal; color: var(--muted); font-size: 14px; }
+@media (max-width: 720px) { .grid3 { grid-template-columns: minmax(0, 1fr); gap: 28px; } }
+
+/* Photos */
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) 220px; gap: 40px; align-items: end; }
+.portrait { width: 100%; max-width: 220px; height: auto; aspect-ratio: 3 / 8; object-position: 50% 30%; object-fit: cover; display: block; border-bottom: 4px solid var(--accent); }
+@media (max-width: 720px) { .hero { grid-template-columns: minmax(0, 1fr); gap: 24px; } .portrait { max-width: 160px; aspect-ratio: 1; object-position: 50% 20%; order: -1; } }
+.photos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 18px 0 4px; }
+.photos.one { grid-template-columns: minmax(0, 1fr); }
+figure { margin: 0; min-width: 0; display: grid; gap: 6px; align-content: start; }
+figure img { width: 100%; max-width: 100%; height: auto; display: block; background: var(--rule); }
+.photo-credit { grid-column: 1 / -1; font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
+figcaption { font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
+@media (max-width: 560px) { .photos { grid-template-columns: minmax(0, 1fr); } }
+
+.articles { list-style: none; padding: 0; margin: 16px 0 0; display: grid; border-top: 1px solid var(--rule); max-width: 66ch; }
+.articles li { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 4px 16px; padding-block: 12px; border-bottom: 1px solid var(--rule); }
+.articles time { font-family: var(--font-mono); font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; padding-top: 2px; }
+.articles a { font-weight: 600; text-decoration: none; }
+.articles a:hover { text-decoration: underline; }
+.articles span { grid-column: 2; font-size: 14px; color: var(--muted); }
+@media (max-width: 480px) { .articles li { grid-template-columns: minmax(0, 1fr); } .articles span { grid-column: 1; } }
+
+/* Language switch */
+.toprow { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.lang { display: inline-flex; border: 1px solid var(--rule); background: var(--surface); }
+.lang button { font: 500 13px/1 var(--font-mono); letter-spacing: .06em; padding: 8px 12px; border: 0; background: transparent; color: var(--muted); cursor: pointer; }
+.lang button + button { border-left: 1px solid var(--rule); }
+.lang button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.lang button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+footer { font-family: var(--font-mono); font-size: 13px; color: var(--muted); border-top: 2px solid var(--ink); padding-top: 16px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+<header class="hero">
+  <div>
+  <div class="toprow">
+    <div class="eyebrow" data-pl="Inżynieria wyścigowa i performance · Portfolio 2026">Race &amp; performance engineering · Portfolio 2026</div>
+    <div class="lang" role="group" aria-label="Language / Język">
+      <button type="button" id="lang-en" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" id="lang-pl" data-lang="pl" aria-pressed="false">PL</button>
+    </div>
+  </div>
+  <h1>Hubert<br><span>Pacyna</span></h1>
+  <p class="lede" data-pl="Student Informatyki Stosowanej, a od jesieni 2026 także Mechaniki i Budowy Maszyn na Politechnice Łódzkiej. Zmierzam do pracy jako inżynier wyścigowy. Mam doświadczenie przy torze z Porsche GT4 i Cup, piszę oprogramowanie do strategii wyścigowej w Pythonie i kieruję zespołem studenckim, który ustanowił dwa rekordy Polski w efektywności.">Student of Applied Computer Science and, since autumn 2026, Mechanical Engineering at Lodz University of Technology, working towards a career as a race engineer. Trackside experience with Porsche GT4 and Cup cars, race-strategy software in Python, and a student team that set two Polish efficiency records.</p>
+  <div class="contact">
+    <span>hubert.pacyna04@gmail.com</span>
+    <a href="https://www.linkedin.com/in/hubert-pacyna-39b44126a" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="https://github.com/Hubs123" target="_blank" rel="noopener">GitHub</a>
+    <span data-pl="Łódź · PL ojczysty · EN C1 · DE B2/C1">Łódź, Poland · EN C1 · DE B2/C1</span>
+  </div>
+  </div>
+  <img class="portrait" src="img/portrait.jpg" alt="Portrait of Hubert Pacyna" data-pl-alt="Portret Huberta Pacyny" width="600" height="600">
+</header>
+
+<div class="plate" aria-label="Key figures">
+  <div><b>3</b><small data-pl="Serie wyścigowe">Championships worked</small></div>
+  <div><b>2</b><small data-pl="Wyścigowe Porsche">Porsche race cars</small></div>
+  <div><b>251</b><small data-pl="km/kWh · rekord Polski">km/kWh · Polish record</small></div>
+  <div><b>837</b><small data-pl="km/l · rekord Polski">km/l · Polish record</small></div>
+</div>
+
+<section id="projects">
+  <h2 data-pl="Doświadczenie i projekty">Experience &amp; projects</h2>
+
+  <article class="case">
+    <div class="spec">
+      <span class="when">2026</span>
+      <span>Apexwerk Racing</span>
+      <span>WSMP · PSCCE · RCN</span>
+      <span data-pl="Polska · Nürburgring">Poland · Nürburgring</span>
+    </div>
+    <div class="body">
+      <h3 data-pl="Mechanik wyścigowy, Porsche GT4 i Cup">Trackside mechanic, Porsche GT4 &amp; Cup</h3>
+      <div class="role" data-pl="Mechanik wyścigowy · Porsche 718 Cayman GT4 Clubsport, Porsche 911 GT3 Cup">Race Mechanic · Porsche 718 Cayman GT4 Clubsport, Porsche 911 GT3 Cup</div>
+      <p data-pl="Weekendy wyścigowe w trzech seriach: Wyścigowych Samochodowych Mistrzostwach Polski (WSMP), Porsche Sprint Challenge Central Europe (PSCCE) oraz RCN na Nürburgring Nordschleife.">Worked race weekends in three championships: the Polish Racing Championship (WSMP), Porsche Sprint Challenge Central Europe (PSCCE) and RCN on the Nürburgring Nordschleife.</p>
+      <ul>
+        <li data-pl="Zmiana kół i tankowanie podczas pit stopów">Wheel changes and refuelling during pit stops</li>
+        <li data-pl="Kontrola ciśnień w oponach w trakcie każdej sesji">Tyre pressure checks and control through each session</li>
+        <li data-pl="Analiza onboardów razem z zespołem: linie jazdy, punkty hamowania i porównania między przejazdami">Onboard video analysis with the team: driver lines, braking points and comparisons between runs</li>
+      </ul>
+      <div class="photos">
+        <figure><img src="img/apexwerk-rcn.jpg" alt="Hubert in Apexwerk Racing overalls beside Porsche Cayman GT4 Clubsport #516 in the pit lane" data-pl-alt="Hubert w kombinezonie Apexwerk Racing przy Porsche Cayman GT4 Clubsport #516 w alei serwisowej" width="1600" height="1066" loading="lazy"><figcaption>RCN, Nürburgring · Cayman GT4 Clubsport #516</figcaption></figure>
+        <figure><img src="img/apexwerk-pressures.jpg" alt="Hubert checking a front tyre on the Cayman GT4" data-pl-alt="Hubert sprawdza przednią oponę Caymana GT4" width="1086" height="724" loading="lazy"><figcaption data-pl="Kontrola ciśnień przed sesją">Tyre pressure check before a session</figcaption></figure>
+        <div class="photo-credit" data-pl="Zdjęcia: Bartosz Słomiński">Photos: Bartosz Słomiński</div>
+      </div>
+      <p class="learned" data-pl="&lt;strong&gt;Czego mnie to nauczyło:&lt;/strong&gt; jak decyzje inżynierów i uwagi kierowcy zamieniają się w pracę przy aucie pod presją czasu oraz jak zespół GT prowadzi weekend od pierwszego treningu do wyścigu."><strong>What it taught me:</strong> how engineering decisions and driver feedback become work on the car under time pressure, and how a GT team runs a weekend from first practice to the race.</p>
+    </div>
+  </article>
+
+  <article class="case">
+    <div class="spec">
+      <span class="when" data-pl="2026 · Praca inżynierska">2026 · Engineering thesis</span>
+      <span data-pl="Politechnika Łódzka">Lodz University of Technology</span>
+      <span>Python 3.12 · FastF1</span>
+      <span data-pl="Sezony F1 2022–2025">F1 seasons 2022–2025</span>
+      <span data-pl="Kod publiczny po obronie">Code public after the defence</span>
+    </div>
+    <div class="body">
+      <span class="status" data-pl="W trakcie">In progress</span>
+      <h3 data-pl="System wspomagania decyzji o strategii pit stopów w Formule 1">Pit-stop strategy decision support for Formula 1</h3>
+      <div class="role" data-pl="Programowanie dynamiczne i symulacja Monte Carlo">Dynamic programming and Monte Carlo simulation</div>
+      <p data-pl="System wspomagania decyzji, który wyznacza sekwencję pit stopów minimalizującą łączny czas wyścigu. Łączy nieliniowe modele degradacji opon z symulacją zdarzeń losowych, takich jak samochód bezpieczeństwa i deszcz, oraz uwzględnia undercut i przydział kompletów opon na weekend.">A decision-support system that finds the pit-stop sequence minimising total race time. It combines non-linear tyre degradation models with simulated random events such as safety cars and rain, and accounts for undercuts and the weekend tyre-set allocation.</p>
+      <ul>
+        <li data-pl="Dane telemetryczne i czasy okrążeń z FastF1, ograniczone do lat 2022–2025, żeby wszystkie wyścigi miały ten sam regulamin techniczny">Telemetry and timing data from FastF1, limited to 2022–2025 so all races share one set of technical regulations</li>
+        <li data-pl="Walidacja na historycznych wyścigach: trafność przewidywania czasu wyścigu i wyboru mieszanki opon">Validation against historical races: race-time prediction accuracy, tyre compound choice accuracy</li>
+        <li data-pl="Aplikacja z interfejsem graficznym, z docelowym czasem odpowiedzi poniżej 10 s po zmianie parametrów">Desktop GUI with a target response time under 10 s after a parameter change</li>
+      </ul>
+      <div class="tags"><span>Python</span><span>NumPy</span><span>Pandas</span><span>FastF1</span><span data-pl="Programowanie dynamiczne">Dynamic programming</span><span>Monte Carlo</span><span data-pl="Modelowanie opon">Tyre modelling</span></div>
+    </div>
+  </article>
+
+  <article class="case">
+    <div class="spec">
+      <span class="when" data-pl="2026 · Projekt własny">2026 · Personal project</span>
+      <span data-pl="Narzędzie dla stanowiska strategicznego">Pit-wall strategy tool</span>
+      <span>Python · NumPy · pandas</span>
+      <span>F1 · GT3 sprint · Endurance</span>
+      <span>Open source · MIT</span>
+    </div>
+    <div class="body">
+      <h3>Circuit of Doom</h3>
+      <div class="role" data-pl="Jeśli zjedziemy teraz, gdzie wyjedziemy?">If we box now, where do we come out?</div>
+      <p data-pl="Na każdym okrążeniu przewiduje, gdzie auto wróciłoby do stawki, gdyby zjechało do boksu właśnie teraz: na jakiej pozycji, z jakimi stratami do aut wokół i czy wyjedzie w czyste powietrze, w ruch czy pod presję. Tor jest narysowany jako jedno okrążenie czasu wyścigu, więc widać też dublowane auta, które mogłyby zablokować kierowcę.">Predicts, lap by lap, where a car would rejoin the field if it pitted now: its position, the gaps to the cars around it, and whether it comes out in clean air, in traffic or under pressure. The track is drawn as one lap of race time, so lapped backmarkers that would hold the car up are visible too.</p>
+      <ul>
+        <li data-pl="Strata na pit stopie liczona z przejazdu przez aleję, czasu postoju i różnicy na okrążeniu wyjazdowym, osobno dla zielonej flagi, Safety Car i Full Course Yellow">Pit loss built from pit-lane transit, stationary time and the out-lap tyre delta, with separate values for green flag, Safety Car and Full Course Yellow</li>
+        <li data-pl="Zasady GT3: obowiązkowa zmiana kierowcy i minimalny czas postoju. Endurance: tankowanie z wymianą opon kolejno lub równolegle">GT3 rules: mandatory driver change and minimum pit stop time. Endurance: refuelling with tyres in sequence or in parallel</li>
+        <li data-pl="Przetestowane na 2200 pit stopach w syntetycznych wyścigach: pozycja po wyjeździe trafiona z dokładnością do jednego miejsca w 95–99% przypadków, gdy rywale nie reagowali, wobec 34–93% dla prostego modelu straty w boksie">Back-tested on 2,200 stops in synthetic races: rejoin position right to within one place in 95–99% of cases where rivals did not react, against 34–93% for a naive pit-loss model</li>
+        <li data-pl="Odtwarzanie wyścigu okrążenie po okrążeniu, interaktywna strona HTML i import prawdziwych danych F1 z FastF1">Lap-by-lap replay, interactive HTML page and a FastF1 loader for real F1 timing</li>
+      </ul>
+      <div class="photos one">
+        <figure><img src="img/circuit-of-doom.jpg" alt="Circuit of Doom view: cars placed around a circle of one lap, with a ghost showing where car 49 rejoins after a GT3 stop" data-pl-alt="Widok Circuit of Doom: auta rozmieszczone na okręgu jednego okrążenia i duch pokazujący, gdzie auto nr 49 wyjedzie po pit stopie GT3" width="1408" height="792" loading="lazy"><figcaption data-pl="GT3 sprint, 14. okrążenie: przy minimalnym postoju 60 s auto #49 spada z P5 na P22">GT3 sprint, lap 14: with a 60 s minimum stop, car #49 drops from P5 to P22</figcaption></figure>
+      </div>
+      <div class="contact"><a href="https://github.com/Hubs123/circuit-of-doom" target="_blank" rel="noopener" data-pl="Kod na GitHubie">Code on GitHub</a><a href="https://hubs123.github.io/circuit-of-doom/examples/circuit_of_doom.html" target="_blank" rel="noopener" data-pl="Interaktywne demo">Interactive demo</a></div>
+      <p class="learned" style="margin-top:16px" data-pl="&lt;strong&gt;Dlaczego to ważne:&lt;/strong&gt; stanowisko strategiczne podejmuje tę decyzję na każdym okrążeniu. Ruch przy wyjeździe z alei często przesądza o tym, czy robić undercut, czy zostać na torze, a zasady GT całkowicie zmieniają odpowiedź w porównaniu z F1."><strong>Why it matters:</strong> the pit wall makes this call every lap. Traffic at the pit exit often decides between an undercut and staying out, and GT rules change the answer completely compared with F1.</p>
+    </div>
+  </article>
+
+  <article class="case">
+    <div class="spec">
+      <span class="when">SKN Iron Warriors</span>
+      <span data-pl="Studenckie koło naukowe">Student research team</span>
+      <span data-pl="Politechnika Łódzka">Lodz University of Technology</span>
+      <span>Eco Arrow 2 Electric · Eco Arrow 3</span>
+    </div>
+    <div class="body">
+      <h3 data-pl="Ultraoszczędne pojazdy prototypowe">Ultra-efficient prototype vehicles</h3>
+      <div class="role" data-pl="Team Manager i Prezes · wcześniej mechanika, programowanie, Head of IT">Team Manager &amp; President · previously mechanics, programming, Head of IT</div>
+      <div class="records">
+        <div><b>251 km/kWh</b><small data-pl="Rekord Polski, Battery Electric">Polish record, Battery Electric</small></div>
+        <div><b>837 km/l</b><small data-pl="Rekord Polski, Gasoline Prototype">Polish record, Gasoline Prototype</small></div>
+      </div>
+      <div class="photos one">
+        <figure><img src="img/iron-warriors-sem.jpg" alt="SKN Iron Warriors team with their prototype #16 after passing technical inspection at Shell Eco-marathon" data-pl-alt="Zespół SKN Iron Warriors z prototypem #16 po przejściu kontroli technicznej na Shell Eco-marathon" width="1086" height="724" loading="lazy"><figcaption data-pl="Shell Eco-marathon 2025 · zespół i auto #16 po przejściu kontroli technicznej">Shell Eco-marathon 2025 · team and car #16 after passing technical inspection</figcaption></figure>
+      </div>
+      <p data-pl="Przeszedłem w zespole drogę od mechaniki i oprogramowania do kierowania nim. Jako Team Manager i Prezes odpowiadam za ludzi, harmonogram i organizację stojące za dwoma rekordowymi pojazdami.">Moved through the team from mechanics and software to leading it. As Team Manager and President I run the people, schedule and organisation behind two record-setting vehicles.</p>
+      <p class="learned" data-pl="&lt;strong&gt;Czego mnie to nauczyło:&lt;/strong&gt; jak sumują się małe zyski w efektywności i jak utrzymać zespół wolontariuszy przy jednym terminie."><strong>What it taught me:</strong> how small gains in efficiency add up, and how to keep a team of volunteers working towards one deadline.</p>
+    </div>
+  </article>
+
+  <article class="case">
+    <div class="spec">
+      <span class="when">2026 · Kontra Moto</span>
+      <span data-pl="Media motorsportowe">Motorsport media</span>
+      <span data-pl="Artykuły i wideo">Articles &amp; video</span>
+      <span data-pl="Po polsku">Written in Polish</span>
+    </div>
+    <div class="body">
+      <h3 data-pl="Strategia, dane i regulaminy F1 w przystępnej formie">Explaining F1 strategy, data and regulations</h3>
+      <div class="role" data-pl="Autor · artykuły i wideo o analizie danych w F1">Author · articles and videos on F1 data analysis</div>
+      <p data-pl="Artykuły i filmy, które na podstawie danych z wyścigów i regulaminu technicznego wyjaśniają, co dzieje się na torze i dlaczego. Zamiana danych w zrozumiałą historię to ta sama umiejętność, której inżynier wyścigowy potrzebuje przy omawianiu sesji z kierowcą.">Articles and videos that use race data and the technical regulations to explain what happens on track and why. Turning data into a clear story is the same skill a race engineer needs when debriefing a driver.</p>
+      <ul class="articles">
+        <li><time datetime="2026-02-03">03.02.2026</time><a href="https://kontramoto.pl/przewidywane-strategie-wedlug-pirelli-w-formule-1/" target="_blank" rel="noopener">Przewidywane strategie według Pirelli w Formule 1</a><span data-pl="Ile warte są strategie przewidywane przez Pirelli? Porównanie z faktycznymi strategiami zwycięzców z 53 weekendów wyścigowych.">How good are Pirelli's predicted tyre strategies? Tested against the winners' actual strategies across 53 race weekends.</span></li>
+        <li><time datetime="2026-02-25">25.02.2026</time><a href="https://kontramoto.pl/zarzadzanie-energia-w-nowych-bolidach-formuly-1/" target="_blank" rel="noopener">Zarządzanie energią w nowych bolidach Formuły 1</a><span data-pl="Zarządzanie energią w bolidach 2026: punkty hamowania i zmiany biegów, odzyskiwanie energii i nowy tryb Overtake.">Energy management in the 2026 cars: braking and shift points, energy recovery and the new Overtake mode.</span></li>
+        <li><time datetime="2026-04-05">05.04.2026</time><a href="https://kontramoto.pl/czym-jest-aduo-w-formule-1/" target="_blank" rel="noopener">Czym jest ADUO w Formule 1?</a><span data-pl="Program FIA ADUO dla producentów jednostek napędowych, którzy tracą do lidera.">The FIA's ADUO scheme for power-unit makers that trail the leader on performance.</span></li>
+        <li><time datetime="2026-06-03">03.06.2026</time><a href="https://kontramoto.pl/analiza-zmian-przed-gp-monako/" target="_blank" rel="noopener">Czy nowe bolidy Formuły 1 są zbyt szybkie? Analiza zmian przed GP Monako</a><span data-pl="Dlaczego w Monako nie działa tryb aktywnej aerodynamiki i jak restrykcyjna mapa silnika ogranicza moc hybrydy przy wyższych prędkościach.">Why Monaco runs without active aero mode and how a restrictive engine map limits hybrid power at speed.</span></li>
+      </ul>
+    </div>
+  </article>
+</section>
+
+<section id="skills">
+  <h2 data-pl="Umiejętności i certyfikaty">Skills &amp; certifications</h2>
+  <div class="grid3">
+    <div>
+      <h4 data-pl="Inżynieria i dane">Engineering &amp; data</h4>
+      <ul>
+        <li data-pl="Dynamika pojazdu &lt;em&gt;· certyfikat OptimumG&lt;/em&gt;">Vehicle dynamics <em>· OptimumG certified</em></li>
+        <li data-pl="Analiza telemetrii i onboardów">Telemetry and onboard analysis</li>
+        <li data-pl="Modelowanie strategii wyścigowej">Race strategy modelling</li>
+        <li data-pl="CAD &lt;em&gt;· certyfikat Autodesk&lt;/em&gt;">CAD <em>· Autodesk certified</em></li>
+      </ul>
+    </div>
+    <div>
+      <h4 data-pl="Oprogramowanie">Software</h4>
+      <ul>
+        <li>Python, NumPy, Pandas, FastF1</li>
+        <li>AWS <em>· Cloud Practitioner</em></li>
+        <li data-pl="SAP ABAP &lt;em&gt;· staż w Accenture Poland, mar–lip 2025&lt;/em&gt;">SAP ABAP <em>· Accenture Poland internship, Mar–Jul 2025</em></li>
+      </ul>
+    </div>
+    <div>
+      <h4 data-pl="Języki">Languages</h4>
+      <ul>
+        <li data-pl="Polski &lt;em&gt;· ojczysty&lt;/em&gt;">Polish <em>· native</em></li>
+        <li data-pl="Angielski &lt;em&gt;· C1, Cambridge CAE&lt;/em&gt;">English <em>· C1, Cambridge CAE</em></li>
+        <li data-pl="Niemiecki &lt;em&gt;· B2/C1&lt;/em&gt;">German <em>· B2/C1</em></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span data-pl="Hubert Pacyna · Informatyka Stosowana oraz Mechanika i Budowa Maszyn, Politechnika Łódzka">Hubert Pacyna · Applied Computer Science &amp; Mechanical Engineering, Lodz University of Technology</span>
+  <span data-pl="Aktualizacja: grudzień 2026">Updated December 2026</span>
+</footer>
+
+</div>
+
+<script>
+(function () {
+  var nodes = document.querySelectorAll('[data-pl]');
+  var alts = document.querySelectorAll('[data-pl-alt]');
+  nodes.forEach(function (el) { el.setAttribute('data-en', el.innerHTML); });
+  alts.forEach(function (el) { el.setAttribute('data-en-alt', el.getAttribute('alt')); });
+
+  function setLang(lang, remember) {
+    var pl = lang === 'pl';
+    nodes.forEach(function (el) { el.innerHTML = el.getAttribute(pl ? 'data-pl' : 'data-en'); });
+    alts.forEach(function (el) { el.setAttribute('alt', el.getAttribute(pl ? 'data-pl-alt' : 'data-en-alt')); });
+    document.documentElement.lang = pl ? 'pl' : 'en';
+    document.getElementById('lang-en').setAttribute('aria-pressed', String(!pl));
+    document.getElementById('lang-pl').setAttribute('aria-pressed', String(pl));
+    if (remember) {
+      try { localStorage.setItem('lang', lang); } catch (e) {}
+      try { history.replaceState(null, '', '#' + lang); } catch (e) {}
+    }
+  }
+
+  document.querySelectorAll('.lang button').forEach(function (b) {
+    b.addEventListener('click', function () { setLang(b.getAttribute('data-lang'), true); });
+  });
+
+  var start = 'en';
+  var hash = (location.hash || '').replace('#', '');
+  var saved = null;
+  try { saved = localStorage.getItem('lang'); } catch (e) {}
+  if (hash === 'pl' || hash === 'en') start = hash;
+  else if (saved === 'pl' || saved === 'en') start = saved;
+  if (start === 'pl') setLang('pl', false);
+
+  window.addEventListener('hashchange', function () {
+    var h = location.hash.replace('#', '');
+    if (h === 'pl' || h === 'en') setLang(h, false);
+  });
+})();
+</script>
+
+</body>
+</html>
